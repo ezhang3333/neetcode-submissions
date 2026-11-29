@@ -1,0 +1,24 @@
+class Solution:
+    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:
+        target1Satisfied = False
+        target2Satisfied = False
+        target3Satisfied = False
+
+        for one, two, three in triplets:
+            # skip triplet if over target
+            if one > target[0] or two > target[1] or three > target[2]:
+                continue
+            
+            if one == target[0]:
+                target1Satisfied = True
+            if two == target[1]:
+                target2Satisfied = True
+            if three == target[2]:
+                target3Satisfied = True
+        
+
+
+        if target1Satisfied and target2Satisfied and target3Satisfied:
+            return True
+        else:
+            return False
